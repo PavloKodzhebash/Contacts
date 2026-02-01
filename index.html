@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacts Database</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 50%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: #fff;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #2c3e50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <h1>Contacts Database</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Slot #</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody id="contactsTable">
+        </tbody>
+    </table>
+
+    <button id="searchBtn">Select a Contact</button>
+
+    <script>
+        // Array with 6 contacts
+        const contacts = ['Arnold','Sly','Dwayne','Vin','JCVD','Steven'];
+
+        // Function to display the table
+        function displayContacts() {
+            const tableBody = document.getElementById("contactsTable");
+            tableBody.innerHTML = ""; // Clear table
+            for (let i = 0; i < contacts.length; i++) {
+                const row = `<tr><td>${i}</td><td>${contacts[i]}</td></tr>`;
+                tableBody.innerHTML += row;
+            }
+        }
+
+        // Display the table on page load
+        displayContacts();
+
+        // Function for searching contacts by slot
+        document.getElementById("searchBtn").addEventListener("click", function() {
+            let keepSearching = true;
+
+            while (keepSearching) {
+                let slot = prompt("Enter the Slot Number (0-5) for the contact you wish to see:");
+
+                if (slot === null) break; // user cancelled prompt
+
+                slot = Number(slot);
+
+                if (!isNaN(slot) && slot >= 0 && slot < contacts.length) {
+                    alert(`You selected ${contacts[slot]}.`);
+                } else {
+                    alert("Name not found, try again.");
+                    continue; // prompt again
+                }
+
+                keepSearching = confirm("Would you like to select another name?");
+            }
+        });
+    </script>
+</body>
+</html>
